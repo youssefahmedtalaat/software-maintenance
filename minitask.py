@@ -17,3 +17,9 @@ def remove_task(tasks, title):
         return False
     tasks.remove(title)
     return True
+
+
+def search_tasks(tasks, query):
+    """Return tasks matching the query string (case-insensitive substring)."""
+    normalized_query = query.lower()
+    return [task for task in tasks if normalized_query in task.lower()]
