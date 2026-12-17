@@ -17,3 +17,9 @@ def remove_task(tasks, title):
         return False
     tasks.remove(title)
     return True
+
+
+def search_tasks(tasks, query):
+    """Return tasks matching the query string."""
+    # Deliberate bug: exact match instead of case-insensitive substring match
+    return [task for task in tasks if task == query]
