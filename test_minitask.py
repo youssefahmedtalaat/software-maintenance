@@ -1,5 +1,5 @@
 import pytest
-from minitask import add_task, count_tasks, remove_task
+from minitask import add_task, count_tasks, remove_task, search_tasks
 
 
 @pytest.fixture
@@ -62,3 +62,16 @@ def test_remove_missing_task_returns_false(sample_tasks):
     result = remove_task(sample_tasks, "Sleep")
     assert result is False
     assert sample_tasks == ["Read", "Practice", "Review"]
+
+
+@pytest.mark.parametrize(
+    "query, expected",
+    [
+        ("read", ["Read"]),
+        ("RE", ["Read", "Review"]),
+        ("Practice", ["Practice"]),
+        ("missing", []),
+    ],
+)
+def test_search_tasks_matches_case_insensitively(sample_tasks, query, expected):
+    assert search_tasks(sample_tasks, query) == expected
