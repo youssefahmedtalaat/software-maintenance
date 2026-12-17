@@ -20,6 +20,6 @@ def remove_task(tasks, title):
 
 
 def search_tasks(tasks, query):
-    """Return tasks matching the query string."""
-    # Deliberate bug: exact match instead of case-insensitive substring match
-    return [task for task in tasks if task == query]
+    """Return tasks matching the query string (case-insensitive substring)."""
+    normalized_query = query.lower()
+    return [task for task in tasks if normalized_query in task.lower()]
